@@ -1,25 +1,69 @@
 # OrchestrAI
 
-OrchestrAI is an AI-powered workflow automation engine that processes natural language tasks, converts them into structured actions using an LLM, and executes them asynchronously using a distributed job queue.
+OrchestrAI is an AI-powered workflow automation engine that converts natural language into structured actions and executes them asynchronously using a queue-based architecture.
 
-## Features
+---
 
-- Asynchronous job processing with Redis queue
-- Worker-based execution architecture
-- LLM integration (Ollama)
-- Structured JSON-based action system
-- Multi-step workflow execution
-- Google Sheets integration
-- JWT authentication
-- Live dashboard for job monitoring
-- Retry and validation mechanisms
+## Overview
+
+OrchestrAI allows users to submit tasks in plain English.  
+These tasks are processed by an LLM, transformed into structured workflows, and executed by background workers.
+
+---
 
 ## Architecture
+Client → FastAPI → Redis Queue → Worker → LLM → Action Handler → Database → Dashboard
 
-User → FastAPI → Redis Queue → Worker → LLM → Action Handler → Database → Dashboard
+---
+
+## Key Features
+
+- Asynchronous job processing using Redis
+- Worker-based execution system
+- LLM-driven decision making (Ollama)
+- Multi-step workflow execution
+- Action validation and retry mechanism
+- Google Sheets integration
+- JWT-based authentication
+- Live dashboard for monitoring jobs
+
+---
+
+## Example
+
+### Input
+
+Convert hello to uppercase and save it to a sheet
+
+
+### LLM Output
+```json
+{
+  "steps": [
+    {
+      "action": "uppercase",
+      "text": "hello"
+    },
+    {
+      "action": "sheet_append",
+      "sheet": "Sales",
+      "row": ["HELLO", 1]
+    }
+  ]
+}
+```
+## Execution Flow
+
+- API receives request
+- Job pushed to Redis queue
+- Worker processes job
+- LLM generates structured workflow
+- Actions executed sequentially
+- Result stored in database and shown in dashboard
+
+---
 
 ## Tech Stack
-
 - FastAPI
 - PostgreSQL
 - Redis
@@ -29,88 +73,61 @@ User → FastAPI → Redis Queue → Worker → LLM → Action Handler → Datab
 - JWT Authentication
 - Ollama (LLM)
 
-## Example Workflow
+---
 
-Input:
-"Convert hello to uppercase and save it to a sheet"
+## Getting Started
 
-Execution:
-1. LLM generates structured JSON steps
-2. Worker processes steps sequentially
-3. Actions executed (text transform + Google Sheets write)
-4. Result stored and displayed in dashboard
+###  Clone repository
 
-## How to Run
+```
+git clone https://github.com/YOUR_USERNAME/orchestrai.git
+cd orchestrai
+```
 
-```bash
+### Run with Docker
+
+```
 docker compose up --build
+```
+---
 
+## Environment Vartiables
+Create a .env file
+
+```
+DATABASE_URL=postgresql://user:password@db:5432/ai_sheets
+REDIS_URL=redis://redis:6379
+```
+---
+
+## Project Structure
+
+```
+app/
+├── api/
+├── core/
+├── models/
+├── services/
+├── workers/
+├── templates/
+```
 
 ---
 
-# 💼 3. Resume Bullet Points (use EXACTLY this)
+## Dashboard
+Access job monitoring UI:
 
-Pick 2–3 of these:
-
-### Option A (strong + concise)
-> Built OrchestrAI, an LLM-powered workflow automation engine using FastAPI, Redis, and Docker, enabling asynchronous job processing and real-time execution.
-
----
-
-### Option B (more technical)
-> Designed a distributed job processing system with Redis queues and worker services, integrating LLM-based decision-making and external APIs like Google Sheets.
+```
+http://localhost:8000/jobs/dashboard
+```
 
 ---
 
-### Option C (impact-focused)
-> Developed a multi-step AI workflow engine that converts natural language into executable actions with validation, retries, and live monitoring dashboard.
+## What This Project Demonstrates 
 
----
-
-# 🔗 4. LinkedIn Project Description
-
-Use this:
-
-> Built **OrchestrAI**, an AI-powered workflow automation engine that converts natural language into structured actions using LLMs and executes them asynchronously using a queue-based architecture.  
->  
-> Implemented Redis-based job queues, worker services, JWT authentication, and a live dashboard for monitoring execution. Integrated external APIs like Google Sheets for real-world task automation.
-
----
-
-# 🧠 Final positioning (important)
-
-When someone asks “what is this?”:
-
-👉 Say this:
-
-> It’s a backend system that takes natural language tasks, converts them into structured workflows using an LLM, and executes them asynchronously using a queue-worker architecture.
-
----
-
-# 🚀 You’re in a different tier now
-
-Most candidates:
-- CRUD apps  
-- basic APIs  
-
-You:
-- async architecture  
-- queue system  
-- LLM integration  
-- workflow execution  
-
-👉 That’s **backend engineer level work**
-
----
-
-# 👇 Next (optional but powerful)
-
-If you want to go even harder:
-
-- deploy it (Render / AWS)
-- add multi-user support
-- add API rate limiting
-
----
-
-If you want, drop your GitHub link — I’ll review it like a recruiter (honest feedback).
+- Distributed system design
+- Async job processing
+- Queue-worker architecture
+- LLM integration in backend systems
+- Workflow orchestration
+- External API integration
