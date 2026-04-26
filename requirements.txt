@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+redis
+python-dotenv
+pydantic
+httpx
+requests
+gspread
+oauth2client
+python-jose[cryptography]
+passlib[bcrypt]
+jinja2

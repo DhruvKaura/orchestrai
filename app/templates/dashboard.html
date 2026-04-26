@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Jobs Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            text-align: left;
+        }
+
+        th {
+            background: #334155;
+        }
+
+        .pending {
+            color: orange;
+        }
+
+        .processing {
+            color: #38bdf8;
+        }
+
+        .completed {
+            color: #22c55e;
+        }
+
+        .failed {
+            color: red;
+        }
+    </style>
+
+    <script>
+        // auto refresh every 5 seconds
+        setTimeout(() => {
+            window.location.reload();
+        }, 5000);
+    </script>
+</head>
+
+<body>
+
+    <h1>AI Jobs Dashboard</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Prompt</th>
+            <th>Status</th>
+            <th>Result</th>
+        </tr>
+
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.id }}</td>
+            <td>{{ job.prompt }}</td>
+
+            <td class="{{ job.status }}">
+                {{ job.status }}
+            </td>
+
+            <td>
+                {{ job.result }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

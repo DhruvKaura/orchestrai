@@ -1,0 +1,46 @@
+services:
+  api:
+    build: .
+    container_name: fastapi_app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ai_sheets
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U user -d ai_sheets -c 'SELECT 1;'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    image: redis:7
+    container_name: redis_cache
+
+  worker:
+    build: .
+    container_name: worker_service
+    depends_on:
+      - db
+      - redis
+    working_dir: /app
+    command: ["python", "-u", "-m", "app.workers.run_worker"]
+
+volumes:
+  postgres_data:
+
+
+
